@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Kevin Sasot | IT Portfolio</title>
+<meta name="description" content="Portfolio of John Kevin Sasot, an Information Technology student.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#080d1b;--panel:#101a2d;--panel2:#14223a;--text:#eef3ff;--muted:#9caecb;--line:rgba(155,180,225,.16);--blue:#72a5ff;--purple:#a78bfa;--cyan:#63e6e2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 0%,#17274a 0,transparent 40%),radial-gradient(ellipse at 90% 25%,#201b46 0,transparent 35%),var(--bg);color:var(--text);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.container{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(8,13,27,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:-.4px}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:.9rem;color:var(--muted);transition:.2s}
+nav a:hover{color:var(--text)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:9px}
+.hero{min-height:560px;display:flex;align-items:center;padding:80px 0 65px}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center}
+.tag{display:inline-flex;border:1px solid rgba(114,165,255,.35);background:rgba(114,165,255,.1);color:#b9d1ff;padding:7px 13px;border-radius:999px;font-size:.82rem;margin-bottom:20px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.1;letter-spacing:-2px;margin-bottom:20px}
+.gradient{background:linear-gradient(90deg,var(--blue),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:600px;color:var(--muted);font-size:1.08rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:700;font-size:.92rem;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:linear-gradient(110deg,#4f7fe7,#8466e8);border:0;color:white}
+.btn:hover{transform:translateY(-2px)}
+.profile-card{padding:27px;border-radius:25px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(25,41,70,.95),rgba(15,23,40,.85));box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.avatar{width:100px;height:100px;border-radius:25px;background:linear-gradient(135deg,#76a8ff,#9c78f2);display:grid;place-items:center;font-family:'Space Grotesk';font-size:2.2rem;font-weight:700;margin-bottom:18px;color:#081022}
+.profile-card h3{font-size:1.2rem;margin-bottom:5px}
+.profile-card p{font-size:.9rem;color:var(--muted)}
+.mini-stats{display:flex;gap:12px;margin-top:22px}
+.stat{flex:1;border:1px solid var(--line);border-radius:13px;padding:13px}
+.stat strong{display:block;font-size:1.15rem;color:var(--blue)}
+.stat small{color:var(--muted)}
+section{padding:70px 0}
+.section-title{margin-bottom:28px}
+.section-title .eyebrow{font-size:.82rem;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.section-title h2{font-family:'Space Grotesk';font-size:2.15rem;letter-spacing:-.8px;margin-top:6px}
+.section-title p{color:var(--muted);max-width:650px;margin-top:8px}
+.about-card,.skill-card,.project-card,.contact-card{background:rgba(16,26,45,.8);border:1px solid var(--line);border-radius:20px;padding:25px}
+.about-card p{color:var(--muted)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill-card{padding:18px;text-align:center;transition:.2s}
+.skill-card:hover{transform:translateY(-3px);border-color:rgba(114,165,255,.4)}
+.skill-icon{font-size:1.35rem;margin-bottom:7px}
+.skill-card strong{display:block;font-size:.95rem}
+.skill-card small{color:var(--muted)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project-card{padding:0;overflow:hidden;transition:.25s}
+.project-card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.45)}
+.project-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0a1020;border-bottom:1px solid var(--line)}
+.project-content{padding:22px}
+.project-content h3{font-family:'Space Grotesk';font-size:1.25rem;margin-bottom:8px}
+.project-content p{color:var(--muted);font-size:.94rem}
+.tools{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.tools span{font-size:.76rem;color:#c4d6f9;background:rgba(114,165,255,.1);border:1px solid rgba(114,165,255,.18);padding:5px 9px;border-radius:99px}
+.project-link{font-size:.87rem;color:var(--cyan);font-weight:700}
+.contact-card{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.contact-card p{color:var(--muted);margin-top:5px}
+.email{font-weight:700;color:#b9d1ff;overflow-wrap:anywhere}
+footer{padding:25px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:25px}.profile-card{max-width:430px}.skills-grid{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.hero{min-height:auto;padding:65px 0 35px}section{padding:52px 0}nav{gap:14px}}
+@media(max-width:560px){.nav{height:65px}nav{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 4%;background:#0b1325;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.menu{display:block}h1{letter-spacing:-1.3px}.contact-card{align-items:flex-start;flex-direction:column}.section-title h2{font-size:1.85rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="logo" href="#home">JK<span>.</span> SASOT</a>
+<nav id="navigation">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+<button class="menu" id="menuButton" aria-label="Open navigation">Menu</button>
+</div>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="tag">Information Technology Student</div>
+<h1>Hello, I'm<br><span class="gradient">John Kevin Sasot.</span></h1>
+<p>I'm an IT student learning to build useful applications, explore programming, and turn ideas into practical digital projects. This portfolio is a showcase of my learning journey and school projects.</p>
+<div class="actions">
+<a class="btn primary" href="#projects">Explore My Projects</a>
+<a class="btn" href="#contact">Contact Me</a>
+</div>
+</div>
+<div class="profile-card">
+<div class="avatar">JK</div>
+<h3>John Kevin R. Sasot</h3>
+<p>BS Information Technology · Student</p>
+<div class="mini-stats">
+<div class="stat"><strong>2+</strong><small>Projects</small></div>
+<div class="stat"><strong>IT</strong><small>Learning & Building</small></div>
+</div>
+</div>
+</div>
+</section>
+<section id="about">
+<div class="container">
+<div class="section-title"><div class="eyebrow">A little about me</div><h2>About Me</h2></div>
+<div class="about-card">
+<p>I'm John Kevin R. Sasot, a Bachelor of Science in Information Technology student. I enjoy learning how software works, practicing programming, designing interfaces, and collaborating on projects. I'm currently developing my skills in web development, databases, and application development, while gaining experience through academic projects.</p>
+</div>
+</div>
+</section>
+<section id="skills">
+<div class="container">
+<div class="section-title"><div class="eyebrow">What I'm learning</div><h2>Skills & Technologies</h2><p>Tools and technologies I've studied and practiced in school projects and personal learning.</p></div>
+<div class="skills-grid">
+<div class="skill-card"><div class="skill-icon">🌐</div><strong>HTML</strong><small>Web structure</small></div>
+<div class="skill-card"><div class="skill-icon">🎨</div><strong>CSS</strong><small>Styling & layouts</small></div>
+<div class="skill-card"><div class="skill-icon">⚡</div><strong>JavaScript</strong><small>Web interactivity</small></div>
+<div class="skill-card"><div class="skill-icon">🐘</div><strong>PHP</strong><small>Web development</small></div>
+<div class="skill-card"><div class="skill-icon">🗄️</div><strong>MySQL / SQL</strong><small>Database queries</small></div>
+<div class="skill-card"><div class="skill-icon">☕</div><strong>Java</strong><small>Application programming</small></div>
+<div class="skill-card"><div class="skill-icon">💻</div><strong>C / C++</strong><small>Programming fundamentals</small></div>
+<div class="skill-card"><div class="skill-icon">🧩</div><strong>UI Design</strong><small>Basic interface design</small></div>
+</div>
+</div>
+</section>
+<section id="projects">
+<div class="container">
+<div class="section-title"><div class="eyebrow">Selected work</div><h2>My Projects</h2><p>Academic projects that helped me practice programming, interface design, and problem-solving.</p></div>
+<div class="projects">
+<article class="project-card">
+<img src="assets/project-loanpro.jpg" alt="LoanPro loan management system login page and loan calculator">
+<div class="project-content">
+<h3>LoanPro — Loan Management System</h3>
+<p>A group web application concept for managing loan applications and borrower information. It includes borrower and administrator access, application and payment modules, and a loan calculator interface.</p>
+<div class="tools"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div>
+<a class="project-link" href="#contact">Academic project · Details available on request</a>
+</div>
+</article>
+<article class="project-card">
+<img src="assets/project-coin-game.jpg" alt="Screenshot of a Java coin arcade game">
+<div class="project-content">
+<h3>Coin Arcade Game</h3>
+<p>A Java desktop arcade game with colorful coin objects, a score counter, timer, lives, and pause, continue, start, and exit controls. Built as a programming project to practice GUI and game logic.</p>
+<div class="tools"><span>Java</span><span>Java Swing</span><span>NetBeans</span></div>
+<a class="project-link" href="#contact">Academic project · Details available on request</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="container">
+<div class="section-title"><div class="eyebrow">Let's connect</div><h2>Contact Me</h2><p>Feel free to reach out for school-related collaboration or opportunities to learn and grow.</p></div>
+<div class="contact-card">
+<div><h3>Email</h3><p class="email">johnkevinsasot@gmail.com</p></div>
+<a class="btn primary" href="mailto:johnkevinsasot@gmail.com">Send me an email</a>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="container">© 2026 John Kevin Sasot · Student IT Portfolio</div></footer>
+<script>
+const menuButton=document.getElementById('menuButton');
+const navigation=document.getElementById('navigation');
+menuButton.addEventListener('click',()=>navigation.classList.toggle('open'));
+navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navigation.classList.remove('open')));
+</script>
+</body>
+</html>
